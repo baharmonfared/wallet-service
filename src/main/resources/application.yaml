@@ -12,3 +12,6 @@ spring:
   # FlyWay Configuration
   flyway:
     enabled: true
+
+wallet:
+  default-currency: IRR
