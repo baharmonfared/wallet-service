@@ -1,4 +1,4 @@
-package com.baharmonfared.wallet_service;
+package com.baharmonfared.wallet;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
