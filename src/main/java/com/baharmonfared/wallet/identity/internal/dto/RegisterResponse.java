@@ -1,4 +1,8 @@
 package com.baharmonfared.wallet.identity.internal.dto;
 
-public class RegisterResponse {
+public record RegisterResponse(
+
+        Long userId,
+        String message
+) {
 }
