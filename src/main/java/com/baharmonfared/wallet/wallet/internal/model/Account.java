@@ -24,13 +24,19 @@ public class Account {
     private String currency;
 
     @Column(name = "balance", nullable = false, precision = 19, scale = 2)
-    private BigDecimal balance;
+    private BigDecimal balance= BigDecimal.ZERO;
 
     @Version
     private long version;
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
+
+    @PrePersist
+    protected void create(){
+        createdAt = Instant.now();
+        updatedAt = Instant.now();
+    }
 
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;

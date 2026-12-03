@@ -15,3 +15,7 @@ spring:
 
 wallet:
   default-currency: IRR
+logging:
+  level:
+    org.springframework.security: TRACE
+
