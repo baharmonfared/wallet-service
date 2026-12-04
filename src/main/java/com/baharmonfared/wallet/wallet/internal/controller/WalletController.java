@@ -3,6 +3,7 @@ package com.baharmonfared.wallet.wallet.internal.controller;
 
 import com.baharmonfared.wallet.identity.internal.dto.WalletResponse;
 import com.baharmonfared.wallet.shared.security.AuthenticatedUser;
+import com.baharmonfared.wallet.wallet.internal.dto.BalanceResponse;
 import com.baharmonfared.wallet.wallet.internal.service.WalletService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -22,4 +23,10 @@ public class WalletController {
     public ResponseEntity<WalletResponse> getWallet(@AuthenticationPrincipal AuthenticatedUser authenticatedUser){
         return ResponseEntity.ok(walletService.getWallet(authenticatedUser));
     }
+
+    @GetMapping("/balance")
+    public ResponseEntity<BalanceResponse> getBalance(@AuthenticationPrincipal AuthenticatedUser authenticatedUser){
+        return ResponseEntity.ok(walletService.getBalance(authenticatedUser));
+    }
+
 }

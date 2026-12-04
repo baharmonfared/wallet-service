@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
-    Optional<Transaction> findByInitiatorAccount_AndIdempotencyKey(Long accessId, String idempotencyKey);
+    Optional<Transaction> findByInitiatorAccount_IdAndIdempotencyKey(Long accessId, String idempotencyKey);
 }

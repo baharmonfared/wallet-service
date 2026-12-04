@@ -28,7 +28,7 @@ public class TopUpService {
                 .orElseThrow(() -> new RuntimeException("wallet not fount"));
 
         String requestHash = generateRequestHash(amount, account.getCurrency());
-        var existingTransaction = transactionRepository.findByInitiatorAccount_AndIdempotencyKey(account.getId(), idempotencyKey);
+        var existingTransaction = transactionRepository.findByInitiatorAccount_IdAndIdempotencyKey(account.getId(), idempotencyKey);
         if (existingTransaction.isPresent()) {
             Transaction existing = existingTransaction.get();
             if (!existing.getRequestHash().equals(requestHash)){
@@ -45,7 +45,7 @@ public class TopUpService {
         account.setBalance(account.getBalance().add(amount));
 
         Transaction transaction= new Transaction();
-        transaction.setType("TopUp");
+        transaction.setType("TOPUP");
         transaction.setAmount(amount);
         transaction.setFromAccount(null);
         transaction.setIdempotencyKey(idempotencyKey);

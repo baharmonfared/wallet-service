@@ -17,6 +17,9 @@ import java.time.Instant;
 @Table(name = "transactions", schema = "public")
 public class Transaction {
     @Id
+    @SequenceGenerator(name = "transactions_generator",
+    sequenceName = "transactions_id_seq",
+    allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
@@ -62,6 +65,11 @@ public class Transaction {
     @ColumnDefault("now()")
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
+
+    @PrePersist
+    protected void onCreate(){
+        createdAt = Instant.now();
+    }
 
 
 }

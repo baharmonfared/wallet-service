@@ -14,6 +14,9 @@ import java.time.Instant;
 public class Account {
 
     @Id
+    @SequenceGenerator(name = "account_generator",
+    sequenceName = "accounts_id_seq",
+    allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 

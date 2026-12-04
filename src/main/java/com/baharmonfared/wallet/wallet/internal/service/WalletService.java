@@ -4,6 +4,7 @@ package com.baharmonfared.wallet.wallet.internal.service;
 import com.baharmonfared.wallet.identity.internal.dto.WalletResponse;
 import com.baharmonfared.wallet.shared.exception.WalletNotFoundException;
 import com.baharmonfared.wallet.shared.security.AuthenticatedUser;
+import com.baharmonfared.wallet.wallet.internal.dto.BalanceResponse;
 import com.baharmonfared.wallet.wallet.internal.model.Account;
 import com.baharmonfared.wallet.wallet.internal.repository.AccountRepository;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,6 +30,11 @@ public class WalletService {
                 account.getBalance(),
                 account.getCurrency()
         );
-
+    }
+    @Transactional(readOnly = true)
+    public BalanceResponse getBalance(AuthenticatedUser authenticatedUser){
+        Account account= repository.findByUserId(authenticatedUser.getUserId())
+                .orElseThrow(() -> new WalletNotFoundException("wallet not found"));
+        return new BalanceResponse(account.getBalance());
     }
 }
