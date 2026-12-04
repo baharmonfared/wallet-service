@@ -10,9 +10,6 @@ public record LoginRequest(
         String email,
 
         @NotBlank
-        String phoneNumber,
-
-        @NotBlank
         String password
 
 ) {
