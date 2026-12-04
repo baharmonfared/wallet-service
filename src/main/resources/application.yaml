@@ -1,21 +1,26 @@
+
 spring:
   application:
     name: wallet-service
 
-  # DataBase Configuration
+  # Database Configuration
   datasource:
     url: jdbc:postgresql://127.0.0.1:5433/wallet_db
     username: wallet_user
     password: wallet_password
     driver-class-name: org.postgresql.Driver
 
-  # FlyWay Configuration
+  # Flyway Configuration
   flyway:
     enabled: true
 
 wallet:
   default-currency: IRR
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+      access-token-expiration-ms: 900000
+
 logging:
   level:
-    org.springframework.security: TRACE
-
+    org.springframework.security: INFO
