@@ -17,7 +17,7 @@ import java.time.Instant;
 @Table(name = "transactions", schema = "public")
 public class Transaction {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @Column(name = "id", nullable = false)
     private Long id;
 
