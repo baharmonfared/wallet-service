@@ -35,13 +35,21 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(AuthenticationException.class)
-    private ProblemDetail handleAuthenticationException(AuthenticationException exception){
+    public ProblemDetail handleAuthenticationException(AuthenticationException exception){
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.UNAUTHORIZED);
         problemDetail.setTitle("Authentication Failed");
         problemDetail.setDetail("Invalid Email or Password");
 
         return problemDetail;
 
+    }
+
+    @ExceptionHandler(WalletNotFoundException.class)
+    public ProblemDetail handleWalletNotFound(WalletNotFoundException exception){
+        ProblemDetail problemDetail= ProblemDetail.forStatus(HttpStatus.NOT_FOUND);
+        problemDetail.setTitle("Wallet not found");
+        problemDetail.setDetail(exception.getMessage());
+        return problemDetail;
     }
 }
 

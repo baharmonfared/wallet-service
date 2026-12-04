@@ -23,7 +23,7 @@ public class CustomUserDetailService implements UserDetailsService {
         new UsernameNotFoundException("user not found"));
         return new CustomUserDetails(
                 user.getId(),
-                user.getEmail(),
-                user.getPasswordHash());
+                user.getPasswordHash(),
+                user.getEmail());
     }
 }
