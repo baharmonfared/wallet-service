@@ -2,6 +2,8 @@ package com.baharmonfared.wallet.payment.internal.service;
 
 import com.baharmonfared.wallet.payment.internal.model.Transaction;
 import com.baharmonfared.wallet.payment.internal.repository.TransactionRepository;
+import com.baharmonfared.wallet.wallet.api.WalletApi;
+import com.baharmonfared.wallet.wallet.api.WalletDto;
 import com.baharmonfared.wallet.wallet.internal.dto.TopUpResponse;
 import com.baharmonfared.wallet.wallet.internal.model.Account;
 import com.baharmonfared.wallet.wallet.internal.repository.AccountRepository;
@@ -19,16 +21,14 @@ import java.util.HexFormat;
 @RequiredArgsConstructor
 public class TopUpService {
 
-    private final AccountRepository accountRepository;
+    private final WalletApi walletApi;
     private final TransactionRepository transactionRepository;
 
     @Transactional
     public TopUpResponse topUp(Long userId, BigDecimal amount, String idempotencyKey){
-        Account account= accountRepository.findByUserIdForUpdate(userId)
-                .orElseThrow(() -> new RuntimeException("wallet not fount"));
-
-        String requestHash = generateRequestHash(amount, account.getCurrency());
-        var existingTransaction = transactionRepository.findByInitiatorAccount_IdAndIdempotencyKey(account.getId(), idempotencyKey);
+        WalletDto walletDto= walletApi.lockWalletForUser(userId);
+        String requestHash = generateRequestHash(amount, walletDto.currency());
+        var existingTransaction = transactionRepository.findByInitiatorAccountIdAndIdempotencyKey(walletDto.accountId(), idempotencyKey);
         if (existingTransaction.isPresent()) {
             Transaction existing = existingTransaction.get();
             if (!existing.getRequestHash().equals(requestHash)){
@@ -38,29 +38,29 @@ public class TopUpService {
                     existing.getId(),
                     existing.getAmount(),
                     existing.getCurrency(),
-                    account.getBalance(),
+                    walletDto.balance(),
                     existing.getType()
             );
         }
-        account.setBalance(account.getBalance().add(amount));
+        WalletDto updateWallet= walletApi.credit(walletDto.accountId(), amount);
 
         Transaction transaction= new Transaction();
         transaction.setType("TOPUP");
         transaction.setAmount(amount);
-        transaction.setFromAccount(null);
+        transaction.setInitiatorAccountId(null);
         transaction.setIdempotencyKey(idempotencyKey);
         transaction.setRequestHash(requestHash);
-        transaction.setInitiatorAccount(account);
-        transaction.setCurrency(account.getCurrency());
-        transaction.setToAccountId(account.getId());
+        transaction.setInitiatorAccountId(walletDto.accountId());
+        transaction.setCurrency(walletDto.currency());
+        transaction.setToAccountId(walletDto.accountId());
 
         Transaction saveTransaction= transactionRepository.save(transaction);
 
         return new TopUpResponse(
                 saveTransaction.getId(),
                 amount,
-                account.getCurrency(),
-                account.getBalance(),
+                updateWallet.currency(),
+                updateWallet.balance(),
                 "TopUp"
         );
 

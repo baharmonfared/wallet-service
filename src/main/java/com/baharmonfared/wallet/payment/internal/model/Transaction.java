@@ -20,7 +20,8 @@ public class Transaction {
     @SequenceGenerator(name = "transactions_generator",
     sequenceName = "transactions_id_seq",
     allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE,
+            generator = "transaction_generator")
     @Column(name = "id", nullable = false)
     private Long id;
 
@@ -29,18 +30,17 @@ public class Transaction {
     @Column(name = "type", nullable = false, length = 20)
     private String type;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "from_account_id")
-    private Account fromAccount;
 
     @NotNull
     @Column(name = "to_account_id", nullable = false)
     private Long toAccountId;
 
+    @Column(name = "from_account_id")
+    private Long fromAccountId;
+
     @NotNull
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "initiator_account_id", nullable = false)
-    private Account initiatorAccount;
+    @Column(name = "initiator_account_id", nullable = false)
+    private Long initiatorAccountId;
 
     @NotNull
     @Column(name = "amount", nullable = false, precision = 19, scale = 2)
