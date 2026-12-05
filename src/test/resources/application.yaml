@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: wallet-service-test
+
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5433/wallet_db
+    username: wallet_user
+    password: wallet_password
+    driver-Class-name: org.postgresql.Driver
+
+  flyway:
+    enabled: true
+
+
+wallet:
+  default-currency: IRR
+  security:
+    jwt:
+      secret: "MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE="
+      access-token-expiration-ms: 900000
+
+logging:
+  level:
+    org.springframework.security: INFO
