@@ -21,7 +21,7 @@ public class Transaction {
     sequenceName = "transactions_id_seq",
     allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE,
-            generator = "transaction_generator")
+            generator = "transactions_generator")
     @Column(name = "id", nullable = false)
     private Long id;
 
